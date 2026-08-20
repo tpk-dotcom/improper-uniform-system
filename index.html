@@ -524,7 +524,7 @@
 
             <div>
                 <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Google Apps Script Webhook URL:</label>
-                <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-gray-50 border border-gray-300 rounded-lg p-2.5 text-xs">
+                <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/AKfycbywVYv8vRmVk1caAZTmG68fIkKAPiBGVALGriPKu69ALIIBHOckDTyX2CvIepTGijAz/exec" class="w-full bg-gray-50 border border-gray-300 rounded-lg p-2.5 text-xs">
             </div>
 
             <div class="bg-amber-50 p-3 rounded text-xs text-amber-800 space-y-1">
@@ -562,6 +562,9 @@ function doPost(e) {<br>
     </footer>
 
     <script>
+        // Primary WebApp / Webhook URL
+        const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbywVYv8vRmVk1caAZTmG68fIkKAPiBGVALGriPKu69ALIIBHOckDTyX2CvIepTGijAz/exec";
+
         // Teacher PIC Code Options List (88 codes + Prefect Team)
         const picOptions = [
             "Prefect Team", "LKM", "YKC", "KSH", "LYF", "LLC", "HCK", "NAL", "AYY", "BEN", "CCA", 
@@ -692,7 +695,7 @@ function doPost(e) {<br>
             // Save Record
             saveRecord(record);
 
-            // Optional Webhook auto push to Google Sheets
+            // Webhook auto push to Google Sheets
             triggerGoogleSheetWebhook(record);
 
             // UI Feedback
@@ -999,20 +1002,20 @@ function doPost(e) {<br>
         // Webhook settings modal
         function openSyncGuide() {
             document.getElementById('syncGuideModal').classList.remove('hidden');
-            document.getElementById('webhookUrlInput').value = localStorage.getItem('cnc_webhook_url') || '';
+            document.getElementById('webhookUrlInput').value = localStorage.getItem('cnc_webhook_url') || DEFAULT_WEBHOOK_URL;
         }
         function closeSyncGuide() {
             document.getElementById('syncGuideModal').classList.add('hidden');
         }
         function saveWebhookUrl() {
             const url = document.getElementById('webhookUrlInput').value.trim();
-            localStorage.setItem('cnc_webhook_url', url);
+            localStorage.setItem('cnc_webhook_url', url || DEFAULT_WEBHOOK_URL);
             alert("Webhook URL saved.");
             closeSyncGuide();
         }
 
         function triggerGoogleSheetWebhook(record) {
-            const url = localStorage.getItem('cnc_webhook_url');
+            const url = localStorage.getItem('cnc_webhook_url') || DEFAULT_WEBHOOK_URL;
             if (url) {
                 fetch(url, {
                     method: 'POST',
