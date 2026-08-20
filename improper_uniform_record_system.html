@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECF Saint Too Canaan College - Improper Uniform Record System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Dashboard Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#002060', // Dark Blue Excel Color 49
+                            900: '#00143d',
+                            700: '#0a3080'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+        /* Custom Declaration Form Styling touches */
+        .declaration-border {
+            border: 2px solid #002060;
+        }
+        .declaration-header {
+            background-color: #002060;
+            color: #ffffff;
+        }
+        .form-section-title {
+            border-bottom: 2px solid #002060;
+            color: #002060;
+            font-weight: 700;
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #002060;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen text-gray-800 flex flex-col justify-between">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white shadow-md border-b-4 border-navy-800 sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <!-- Circle CNC Logo -->
+                <div class="w-12 h-12 rounded-full bg-navy-800 text-white font-black flex items-center justify-center text-lg border-2 border-amber-400 shadow-sm flex-shrink-0">
+                    CNC
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-navy-800 leading-tight">ECF Saint Too Canaan College</h1>
+                    <p class="text-xs sm:text-sm text-gray-600 font-medium">基督教中國佈道會聖道迦南書院</p>
+                </div>
+            </div>
+            
+            <div>
+                <button id="adminLoginBtn" onclick="openLoginModal()" class="inline-flex items-center space-x-2 bg-navy-800 hover:bg-navy-700 text-white px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition shadow-sm">
+                    <i class="fas fa-lock"></i>
+                    <span>Admin Login / 管理員</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-3xl mx-auto px-3 sm:px-4 py-6 flex-grow w-full">
+        
+        <!-- App Title Banner -->
+        <div class="bg-navy-800 text-white p-4 rounded-t-xl text-center shadow-lg">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-wide uppercase">Improper Uniform Record System</h2>
+            <p class="text-sm font-light mt-1 text-blue-100">違規校服記錄系統</p>
+            <div class="mt-2 text-xs bg-navy-900 inline-block px-3 py-1 rounded-full text-blue-200 border border-blue-400/30">
+                Official School Administrative Portal / 學校行政紀錄平台
+            </div>
+        </div>
+
+        <!-- Form Box styled like Official Customs Declaration Card -->
+        <div class="bg-white p-4 sm:p-6 rounded-b-xl shadow-lg border-x-2 border-b-2 border-navy-800 space-y-6">
+            
+            <form id="uniformRecordForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                
+                <!-- Notice Banner -->
+                <div class="bg-blue-50 border-l-4 border-navy-800 p-3 rounded text-xs sm:text-sm text-navy-900">
+                    <p class="font-semibold"><i class="fas fa-info-circle mr-1"></i> Declaration Instructions / 填寫指引:</p>
+                    <p class="mt-0.5">Please accurately log student uniform infractions. All records will be automatically synchronized to the official master dataset.</p>
+                </div>
+
+                <!-- Section 1: Student Information -->
+                <div>
+                    <h3 class="form-section-title text-sm uppercase tracking-wider pb-1 mb-3 flex items-center">
+                        <span class="bg-navy-800 text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-xs mr-2">1</span>
+                        Student Info / 學生資料
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Class Dropdown (27/30 options) -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">
+                                Class / 班別 <span class="text-red-500">*</span>
+                            </label>
+                            <select id="classSelect" required class="w-full bg-gray-50 border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-navy-800 focus:border-navy-800 transition">
+                                <option value="" disabled selected>-- Select Class / 選擇班別 --</option>
+                                <!-- Form 1 -->
+                                <option value="1Lv">1Lv</option>
+                                <option value="1Hp">1Hp</option>
+                                <option value="1Ft">1Ft</option>
+                                <option value="1Hn">1Hn</option>
+                                <option value="1Pr">1Pr</option>
+                                <!-- Form 2 -->
+                                <option value="2Lv">2Lv</option>
+                                <option value="2Hp">2Hp</option>
+                                <option value="2Ft">2Ft</option>
+                                <option value="2Hn">2Hn</option>
+                                <option value="2Pr">2Pr</option>
+                                <!-- Form 3 -->
+                                <option value="3Lv">3Lv</option>
+                                <option value="3Hp">3Hp</option>
+                                <option value="3Ft">3Ft</option>
+                                <option value="3Hn">3Hn</option>
+                                <option value="3Pr">3Pr</option>
+                                <!-- Form 4 -->
+                                <option value="4Lv">4Lv</option>
+                                <option value="4Hp">4Hp</option>
+                                <option value="4Ft">4Ft</option>
+                                <option value="4Hn">4Hn</option>
+                                <option value="4Pr">4Pr</option>
+                                <!-- Form 5 -->
+                                <option value="5Lv">5Lv</option>
+                                <option value="5Hp">5Hp</option>
+                                <option value="5Ft">5Ft</option>
+                                <option value="5Hn">5Hn</option>
+                                <option value="5Pr">5Pr</option>
+                                <!-- Form 6 -->
+                                <option value="6Lv">6Lv</option>
+                                <option value="6Hp">6Hp</option>
+                                <option value="6Ft">6Ft</option>
+                                <option value="6Hn">6Hn</option>
+                                <option value="6Pr">6Pr</option>
+                            </select>
+                        </div>
+
+                        <!-- Class Number Dropdown (1 - 40) -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">
+                                Class Number / 學號 <span class="text-red-500">*</span>
+                            </label>
+                            <select id="classNumSelect" required class="w-full bg-gray-50 border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-navy-800 focus:border-navy-800 transition">
+                                <option value="" disabled selected>-- Select Number / 選擇學號 --</option>
+                                <!-- Populated dynamically (1) to (40) -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Infraction Items (12 checkboxes) -->
+                <div>
+                    <h3 class="form-section-title text-sm uppercase tracking-wider pb-1 mb-3 flex items-center">
+                        <span class="bg-navy-800 text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-xs mr-2">2</span>
+                        Infraction Items / 違規事項 <span class="text-xs text-gray-500 font-normal ml-2">(Select all that apply)</span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-gray-50 p-3 rounded-lg border border-gray-200">
+                        <label class="flex items-center p-2 rounded hover:bg-white border border-transparent hover:border-gray-200 cursor-pointer text-xs sm:text-sm">
+                            <input type="checkbox" name="infraction" value="PE Uniform" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span class="ml-2.5 font-medium text-gray-800">PE Uniform / 體育服</span>
+                        </label>
+                        <label class="flex items-center p-2 rounded hover:bg-white border border-transparent hover:border-gray-200 cursor-pointer text-xs sm:text-sm">
+                            <input type="checkbox" name="infraction" value="Hair too long" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span class="ml-2.5 font-medium text-gray-800">Hair too long / 頭髮過長</span>
+                        </label>
+                        <label class="flex items-center p-2 rounded hover:bg-white border border-transparent hover:border-gray-200 cursor-pointer text-xs sm:text-sm">
+                            <input type="checkbox" name="infraction" value="Permed hair" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span class="ml-2.5 font-medium text-gray-800">Permed hair / 電髮</span>
+                        </label>
+                        <label class="flex items-center p-2 rounded hover:bg-white border border-transparent hover:border-gray-200 cursor-pointer text-xs sm:text-sm">
+                            <input type="checkbox" name="infraction" value="Dyed hair" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span class="ml-2.5 font-medium text-gray-800">Dyed hair / 染髮</span>
+                        </label>
+                        <label class="flex items-center p-2 rounded hover:bg-white border border-transparent hover:border-gray-200 cursor-pointer text-xs sm:text-sm">
+                            <input type="checkbox" name="infraction" value="Overly unique hairstyle" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span class="ml-2.5 font-medium text-gray-800">Overly unique hairstyle / 髮型標奇立異</span>
+                        </label>
+                        <label class="flex items-center p-2 rounded hover:bg-white border border-transparent hover:border-gray-200 cursor-pointer text-xs sm:text-sm">
+                            <input type="checkbox" name="infraction" value="Shirt" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span class="ml-2.5 font-medium text-gray-800">Shirt / 衫</span>
+                        </label>
+                        <label class="flex items-center p-2 rounded hover:bg-white border border-transparent hover:border-gray-200 cursor-pointer text-xs sm:text-sm">
+                            <input type="checkbox" name="infraction" value="Pants" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span class="ml-2.5 font-medium text-gray-800">Pants / 褲</span>
+                        </label>
+                        <label class="flex items-center p-2 rounded hover:bg-white border border-transparent hover:border-gray-200 cursor-pointer text-xs sm:text-sm">
+                            <input type="checkbox" name="infraction" value="Skirt" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span class="ml-2.5 font-medium text-gray-800">Skirt / 裙</span>
+                        </label>
+                        <label class="flex items-center p-2 rounded hover:bg-white border border-transparent hover:border-gray-200 cursor-pointer text-xs sm:text-sm">
+                            <input type="checkbox" name="infraction" value="Shoes" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span class="ml-2.5 font-medium text-gray-800">Shoes / 鞋</span>
+                        </label>
+                        <label class="flex items-center p-2 rounded hover:bg-white border border-transparent hover:border-gray-200 cursor-pointer text-xs sm:text-sm">
+                            <input type="checkbox" name="infraction" value="Socks" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span class="ml-2.5 font-medium text-gray-800">Socks / 襪</span>
+                        </label>
+                        <label class="flex items-center p-2 rounded hover:bg-white border border-transparent hover:border-gray-200 cursor-pointer text-xs sm:text-sm">
+                            <input type="checkbox" name="infraction" value="Accessories" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span class="ml-2.5 font-medium text-gray-800">Accessories / 配戴飾品</span>
+                        </label>
+                        <label class="flex items-center p-2 rounded hover:bg-white border border-transparent hover:border-gray-200 cursor-pointer text-xs sm:text-sm">
+                            <input type="checkbox" name="infraction" value="Others" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span class="ml-2.5 font-medium text-gray-800">Others / 其他</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Section 3: Student Card / Photo Upload -->
+                <div>
+                    <h3 class="form-section-title text-sm uppercase tracking-wider pb-1 mb-3 flex items-center">
+                        <span class="bg-navy-800 text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-xs mr-2">3</span>
+                        Student Photo Verification / 學生證或手冊相片 <span class="text-red-500">*</span>
+                    </h3>
+                    
+                    <div class="space-y-2">
+                        <p class="text-xs font-semibold text-red-600 bg-red-50 p-2 rounded border border-red-200">
+                            <i class="fas fa-exclamation-triangle mr-1"></i>
+                            Remark: Photo must clearly capture student name / 備注必須清楚拍下姓名
+                        </p>
+                        
+                        <div class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-4 bg-gray-50 hover:bg-gray-100 transition cursor-pointer" onclick="document.getElementById('photoInput').click()">
+                            <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden" onchange="previewPhoto(event)" required>
+                            
+                            <div id="uploadPlaceholder" class="text-center">
+                                <i class="fas fa-camera text-3xl text-navy-800 mb-2"></i>
+                                <p class="text-xs sm:text-sm font-semibold text-gray-700">Tap to take photo or upload image</p>
+                                <p class="text-xs text-gray-500 mt-0.5">點擊拍照或上傳學生證/手冊相片</p>
+                            </div>
+
+                            <div id="photoPreviewContainer" class="hidden text-center w-full">
+                                <img id="photoPreview" class="max-h-48 mx-auto rounded border shadow-sm mb-2 object-cover" alt="Student Card Preview">
+                                <span class="text-xs text-green-700 font-semibold bg-green-100 px-2.5 py-1 rounded-full inline-flex items-center">
+                                    <i class="fas fa-check-circle mr-1"></i> Photo Selected / 相片已選擇
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Person In Charge (PIC) Verification -->
+                <div>
+                    <h3 class="form-section-title text-sm uppercase tracking-wider pb-1 mb-3 flex items-center">
+                        <span class="bg-navy-800 text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-xs mr-2">4</span>
+                        Verification Person in Charge (PIC) / 驗證負責人 <span class="text-red-500">*</span>
+                    </h3>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">
+                            Teacher Code / 負責人代碼 <span class="text-red-500">*</span>
+                        </label>
+                        <select id="picSelect" required class="w-full bg-gray-50 border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-navy-800 focus:border-navy-800 transition">
+                            <option value="" disabled selected>-- Select PIC / 選擇負責人 --</option>
+                            <!-- List of 88 teacher codes + Prefect Team -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Automatic Fixed Fields Info Box -->
+                <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 text-xs text-gray-600 space-y-1">
+                    <p class="font-bold text-gray-800"><i class="fas fa-magic mr-1"></i> Auto-Generated Column Values / 自動填寫固定欄位:</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center pt-1 font-mono">
+                        <div class="bg-white p-1 rounded border">Event Date: <span class="font-bold text-navy-800" id="liveDateStr">yyyy-mm-dd</span></div>
+                        <div class="bg-white p-1 rounded border">Item Code: <span class="font-bold text-navy-800">p1215</span></div>
+                        <div class="bg-white p-1 rounded border">Conduct Mark: <span class="font-bold text-navy-800">-1</span></div>
+                        <div class="bg-white p-1 rounded border">Qty / Type: <span class="font-bold text-navy-800">1 / -1</span></div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-navy-800 hover:bg-navy-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg transition duration-200 flex items-center justify-center space-x-2 text-base">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Submit Uniform Record / 提交違規記錄</span>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Admin Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-2 border-navy-800 animate-fadeIn">
+            <div class="bg-navy-800 text-white px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-user-shield text-amber-400 text-xl"></i>
+                    <h3 class="font-bold text-lg">Admin Login / 管理員登入</h3>
+                </div>
+                <button onclick="closeLoginModal()" class="text-gray-300 hover:text-white text-xl font-bold">&times;</button>
+            </div>
+            
+            <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
+                <p class="text-xs text-gray-600 bg-blue-50 p-2.5 rounded border border-blue-200">
+                    Enter teacher/admin credentials to open the <strong>All Data</strong> Google Spreadsheet environment.
+                </p>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Login ID / 帳號</label>
+                    <input type="text" id="loginId" required placeholder="Enter Login ID" class="w-full bg-gray-50 border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-navy-800">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Password / 密碼</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter Password" class="w-full bg-gray-50 border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-navy-800">
+                </div>
+
+                <div id="loginError" class="text-red-600 text-xs font-semibold hidden bg-red-50 p-2 rounded border border-red-200">
+                    <i class="fas fa-exclamation-circle mr-1"></i> Invalid Login ID or Password. Please try again.
+                </div>
+
+                <div class="pt-2 flex justify-end space-x-2">
+                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2 border border-gray-300 rounded-lg text-xs font-bold text-gray-600 hover:bg-gray-100">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-navy-800 hover:bg-navy-700 text-white rounded-lg text-xs font-bold shadow">Login / 登入</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Spreadsheet Environment Screen (Full Screen Modal/View) -->
+    <div id="spreadsheetView" class="fixed inset-0 bg-gray-900/80 z-50 hidden flex flex-col">
+        <!-- Top Toolbar -->
+        <div class="bg-navy-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-md">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-full bg-white text-navy-800 font-bold flex items-center justify-center text-xs">CNC</div>
+                <div>
+                    <h2 class="font-bold text-sm sm:text-base flex items-center">
+                        <i class="file-excel text-green-400 mr-2 text-lg"></i>
+                        All Data - ECF Saint Too Canaan College
+                    </h2>
+                    <p class="text-xs text-blue-200">Simulated Live Google Spreadsheet System</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2">
+                <!-- Sync External Google Sheet Button -->
+                <button onclick="openSyncGuide()" class="bg-green-700 hover:bg-green-600 text-white px-3 py-1.5 rounded text-xs font-medium flex items-center shadow">
+                    <i class="fas fa-link mr-1.5"></i> Google Sheets Webhook
+                </button>
+                <!-- Export CSV -->
+                <button onclick="exportToCSV()" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded text-xs font-medium flex items-center shadow">
+                    <i class="fas fa-file-csv mr-1.5"></i> Export CSV
+                </button>
+                <!-- Close Modal -->
+                <button onclick="closeSpreadsheetView()" class="bg-red-600 hover:bg-red-500 text-white px-3 py-1.5 rounded text-xs font-medium flex items-center shadow">
+                    <i class="fas fa-times mr-1"></i> Exit / 離開
+                </button>
+            </div>
+        </div>
+
+        <!-- Google Sheet Header Tabs -->
+        <div class="bg-gray-200 px-4 pt-2 border-b border-gray-300 flex items-center justify-between">
+            <div class="flex space-x-1">
+                <button id="tabLiveDataBtn" onclick="switchTab('liveData')" class="px-4 py-2 bg-white text-navy-800 font-bold rounded-t-lg text-xs sm:text-sm border-t-2 border-x border-navy-800 shadow-sm flex items-center">
+                    <i class="fas fa-table mr-2 text-green-600"></i> Live Data
+                </button>
+                <button id="tabDashboardBtn" onclick="switchTab('dashboard')" class="px-4 py-2 bg-gray-100 text-gray-600 font-bold rounded-t-lg text-xs sm:text-sm hover:bg-white transition flex items-center">
+                    <i class="fas fa-chart-pie mr-2 text-blue-600"></i> Dashboard (分析圖表)
+                </button>
+            </div>
+
+            <!-- Storage Capacity Bar (Up to 16GB) -->
+            <div class="hidden md:flex items-center space-x-2 text-xs bg-white px-3 py-1 rounded-t-lg border border-gray-300">
+                <span class="font-semibold text-gray-600">Storage Usage (Max 16GB):</span>
+                <div class="w-32 bg-gray-200 rounded-full h-2.5 overflow-hidden border">
+                    <div id="storageBar" class="bg-navy-800 h-2.5 rounded-full" style="width: 1%"></div>
+                </div>
+                <span id="storageText" class="font-mono text-navy-800 font-bold">0.02 MB / 16000 MB</span>
+            </div>
+        </div>
+
+        <!-- Sheet Content Area -->
+        <div class="flex-grow bg-white overflow-auto p-4">
+            
+            <!-- SHEET 1: Live Data Sheet -->
+            <div id="sheetLiveData" class="space-y-4">
+                
+                <!-- Action Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-gray-50 p-3 rounded-lg border border-gray-200">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs font-bold text-gray-700">Records Status:</span>
+                        <span id="recordCountBadge" class="bg-navy-800 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">0 records</span>
+                        <span class="text-xs text-gray-500 ml-2">(Sorted from most recent to least recent)</span>
+                    </div>
+
+                    <!-- Clear All Data Tab Button -->
+                    <button onclick="confirmClearAllData()" class="bg-red-100 hover:bg-red-200 text-red-700 border border-red-300 px-3 py-1.5 rounded text-xs font-bold transition flex items-center">
+                        <i class="fas fa-trash-alt mr-1.5"></i> Tab to Delete All Data / 清除所有數據
+                    </button>
+                </div>
+
+                <!-- Data Table with Column Headers A through I/J -->
+                <div class="overflow-x-auto border border-gray-300 rounded-lg shadow-sm">
+                    <table class="w-full text-xs text-left text-gray-700">
+                        <thead class="bg-navy-800 text-white uppercase text-2xs font-bold tracking-wider sticky top-0">
+                            <tr>
+                                <th class="px-3 py-2.5 border-r border-navy-700 text-center w-10">#</th>
+                                <th class="px-3 py-2.5 border-r border-navy-700">Column A<br><span class="text-amber-300 font-normal">Class</span></th>
+                                <th class="px-3 py-2.5 border-r border-navy-700">Column B<br><span class="text-amber-300 font-normal">Class Number</span></th>
+                                <th class="px-3 py-2.5 border-r border-navy-700">Column C<br><span class="text-amber-300 font-normal">Event Date</span></th>
+                                <th class="px-3 py-2.5 border-r border-navy-700">Column D<br><span class="text-amber-300 font-normal">Item Code</span></th>
+                                <th class="px-3 py-2.5 border-r border-navy-700">Column E<br><span class="text-amber-300 font-normal">Conduct Mark</span></th>
+                                <th class="px-3 py-2.5 border-r border-navy-700">Column F<br><span class="text-amber-300 font-normal">Quantity</span></th>
+                                <th class="px-3 py-2.5 border-r border-navy-700">Column G<br><span class="text-amber-300 font-normal">Type</span></th>
+                                <th class="px-3 py-2.5 border-r border-navy-700">Column H<br><span class="text-amber-300 font-normal">PIC</span></th>
+                                <th class="px-3 py-2.5 border-r border-navy-700">Column I<br><span class="text-amber-300 font-normal">Remark</span></th>
+                                <th class="px-3 py-2.5">Photo Proof</th>
+                            </tr>
+                        </thead>
+                        <tbody id="liveDataTableBody" class="divide-y divide-gray-200 bg-white">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- SHEET 2: Dashboard Analytics Sheet -->
+            <div id="sheetDashboard" class="hidden space-y-6">
+                
+                <div class="bg-blue-50 border-l-4 border-navy-800 p-3 rounded text-xs text-navy-900">
+                    <p class="font-bold"><i class="fas fa-chart-line mr-1"></i> Data Visualizations & Analytics / 數據分析圖表看板</p>
+                    <p>Real-time automated statistical synthesis generated directly from the Live Data entries.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Chart 1: Record statistics (sort by class) -->
+                    <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-xs sm:text-sm text-navy-800 mb-3 flex items-center">
+                            <i class="fas fa-chart-bar mr-2 text-blue-600"></i> Record statistics (sort by class) / 各班違規統計
+                        </h4>
+                        <div class="h-64 relative">
+                            <canvas id="chartByClass"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Record statistics (sort by form) -->
+                    <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-xs sm:text-sm text-navy-800 mb-3 flex items-center">
+                            <i class="fas fa-layer-group mr-2 text-indigo-600"></i> Record statistics (sort by form) / 各級違規統計
+                        </h4>
+                        <div class="h-64 relative">
+                            <canvas id="chartByForm"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3: Monthly trends for each record -->
+                    <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-xs sm:text-sm text-navy-800 mb-3 flex items-center">
+                            <i class="fas fa-line-chart mr-2 text-green-600"></i> Monthly trends for each record / 每月各記錄趨勢
+                        </h4>
+                        <div class="h-64 relative">
+                            <canvas id="chartMonthlyTrends"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 4: Category ratio -->
+                    <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-xs sm:text-sm text-navy-800 mb-3 flex items-center">
+                            <i class="fas fa-chart-pie mr-2 text-amber-600"></i> Category ratio / 違規項目分類比率
+                        </h4>
+                        <div class="h-64 relative">
+                            <canvas id="chartCategoryRatio"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 5: Number of records by PIC -->
+                    <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm md:col-span-2">
+                        <h4 class="font-bold text-xs sm:text-sm text-navy-800 mb-3 flex items-center">
+                            <i class="fas fa-user-tie mr-2 text-purple-600"></i> Number of records by PIC / 負責老師記錄次數
+                        </h4>
+                        <div class="h-72 relative">
+                            <canvas id="chartByPIC"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Google Webhook Integration Modal -->
+    <div id="syncGuideModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4 border-2 border-green-600">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-navy-800 text-base flex items-center">
+                    <i class="fas fa-link text-green-600 mr-2"></i> Automated Google Spreadsheet Integration
+                </h3>
+                <button onclick="closeSyncGuide()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+            </div>
+
+            <p class="text-xs text-gray-600 leading-relaxed">
+                You can easily stream records directly & automatically to a real Google Sheet by pasting your Google Apps Script Webhook URL below:
+            </p>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Google Apps Script Webhook URL:</label>
+                <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-gray-50 border border-gray-300 rounded-lg p-2.5 text-xs">
+            </div>
+
+            <div class="bg-amber-50 p-3 rounded text-xs text-amber-800 space-y-1">
+                <p class="font-bold">Google Sheet Script Template Code:</p>
+                <code class="block bg-amber-100/70 p-2 rounded text-3xs font-mono overflow-x-auto">
+function doPost(e) {<br>
+&nbsp;&nbsp;var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Live Data");<br>
+&nbsp;&nbsp;var data = JSON.parse(e.postData.contents);<br>
+&nbsp;&nbsp;sheet.appendRow([data.class, data.classNumber, data.eventDate, "p1215", -1, 1, -1, data.pic, data.remark]);<br>
+&nbsp;&nbsp;return ContentService.createTextOutput("Success");<br>
+}
+                </code>
+            </div>
+
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="saveWebhookUrl()" class="px-4 py-2 bg-green-700 hover:bg-green-600 text-white rounded text-xs font-bold shadow">
+                    Save Connection Settings / 儲存連接
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Preview Modal -->
+    <div id="photoModal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4" onclick="closePhotoModal()">
+        <div class="max-w-2xl w-full bg-white p-3 rounded-lg text-center" onclick="event.stopPropagation()">
+            <img id="modalPhotoImg" src="" alt="Student Identification Photo" class="max-h-[80vh] mx-auto rounded">
+            <button onclick="closePhotoModal()" class="mt-3 px-4 py-1.5 bg-navy-800 text-white text-xs font-bold rounded">Close / 關閉</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy-800 text-white text-center py-3 text-xs border-t border-navy-900">
+        <p>© ECF Saint Too Canaan College. All rights reserved. 基督教中國佈道會聖道迦南書院</p>
+        <p class="text-blue-200 mt-0.5">Improper Uniform Record System | Administrative Portal</p>
+    </footer>
+
+    <script>
+        // Teacher PIC Code Options List (88 codes + Prefect Team)
+        const picOptions = [
+            "Prefect Team", "LKM", "YKC", "KSH", "LYF", "LLC", "HCK", "NAL", "AYY", "BEN", "CCA", 
+            "CCM", "CHC", "CHE", "CHM", "CHY", "CKF", "CKI", "CNG", "COM", "CPH", "CSC", 
+            "CWK", "CYY", "EHY", "ERI", "FCW", "FSY", "HMF", "HYM", "JDG", "KEI", "KHE", 
+            "KHL", "KLY", "KSF", "KWC", "LCF", "LCI", "LCT", "LCW", "LHY", "LKL", "LLY", 
+            "LMA", "LMY", "LNY", "LSL", "LSN", "LST", "LSU", "LWI", "LWM", "LWS", "LYN", 
+            "LYS", "MHL", "MHT", "MWL", "MWY", "NCK", "NSC", "NYF", "NYM", "PCL", "SAU", 
+            "SCN", "SKW", "SSS", "THC", "THY", "TKL", "TON", "TPK", "TWA", "VIV", "VJP", 
+            "WCW", "WIN", "WKS", "WNM", "WPY", "WSW", "WTM", "WYL", "YLH", "YSW", "YWY"
+        ];
+
+        // Global Charts storage
+        let charts = {};
+        let currentPhotoBase64 = "";
+
+        // Initialization
+        window.onload = function() {
+            populateClassNumbers();
+            populatePICSelect();
+            setLiveDateHeader();
+            loadRecords();
+        };
+
+        // Populate Class Numbers (1) to (40)
+        function populateClassNumbers() {
+            const numSelect = document.getElementById('classNumSelect');
+            for (let i = 1; i <= 40; i++) {
+                const opt = document.createElement('option');
+                opt.value = `(${i})`;
+                opt.textContent = `(${i})`;
+                numSelect.appendChild(opt);
+            }
+        }
+
+        // Populate PIC Selection dropdown
+        function populatePICSelect() {
+            const picSelect = document.getElementById('picSelect');
+            picOptions.forEach(pic => {
+                const opt = document.createElement('option');
+                opt.value = pic;
+                opt.textContent = pic;
+                picSelect.appendChild(opt);
+            });
+        }
+
+        // Set live date header yyyy-mm-dd
+        function setLiveDateHeader() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const dateStr = `${yyyy}-${mm}-${dd}`;
+            document.getElementById('liveDateStr').textContent = dateStr;
+            return dateStr;
+        }
+
+        // Preview uploaded photo
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentPhotoBase64 = e.target.result;
+                    document.getElementById('photoPreview').src = currentPhotoBase64;
+                    document.getElementById('uploadPlaceholder').classList.add('hidden');
+                    document.getElementById('photoPreviewContainer').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Form Submit Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            // 1. Get Class (Column A)
+            const classVal = document.getElementById('classSelect').value;
+
+            // 2. Get Class Number (Column B) -> Only pure numbers (e.g. 1)
+            const classNumRaw = document.getElementById('classNumSelect').value; // "(1)"
+            const classNumVal = classNumRaw.replace(/[^0-9]/g, ''); // "1"
+
+            // 3. Event Date (Column C)
+            const eventDate = setLiveDateHeader();
+
+            // 4. Fixed Columns D, E, F, G
+            const itemCode = "p1215";
+            const conductMark = -1;
+            const quantity = 1;
+            const type = -1;
+
+            // 5. PIC Verification (Column H)
+            const selectedPic = document.getElementById('picSelect').value;
+            // If "Prefect Team" was selected -> Output HCK
+            const picVal = (selectedPic === "Prefect Team") ? "HCK" : selectedPic;
+
+            // 6. Infraction Items & Remark (Column I)
+            const checkedBoxes = document.querySelectorAll('input[name="infraction"]:checked');
+            if (checkedBoxes.length === 0) {
+                alert("Please select at least one improper uniform item. / 請至少選擇一項違規事項。");
+                return;
+            }
+
+            let remarkVal = "";
+            if (checkedBoxes.length === 1) {
+                remarkVal = checkedBoxes[0].value;
+            } else {
+                remarkVal = "More than one improper uniform item";
+            }
+
+            // Create record object
+            const record = {
+                id: Date.now(),
+                class: classVal,
+                classNumber: classNumVal,
+                eventDate: eventDate,
+                itemCode: itemCode,
+                conductMark: conductMark,
+                quantity: quantity,
+                type: type,
+                pic: picVal,
+                remark: remarkVal,
+                photo: currentPhotoBase64,
+                timestamp: new Date().toISOString()
+            };
+
+            // Save Record
+            saveRecord(record);
+
+            // Optional Webhook auto push to Google Sheets
+            triggerGoogleSheetWebhook(record);
+
+            // UI Feedback
+            alert("✅ Record submitted successfully! / 違規記錄已成功提交！");
+
+            // Reset Form
+            document.getElementById('uniformRecordForm').reset();
+            document.getElementById('photoPreviewContainer').classList.add('hidden');
+            document.getElementById('uploadPlaceholder').classList.remove('hidden');
+            currentPhotoBase64 = "";
+        }
+
+        // Save Record to LocalStorage & Memory
+        function saveRecord(record) {
+            let records = getStoredRecords();
+            records.unshift(record); // Add to top (most recent first)
+            localStorage.setItem('cnc_uniform_records', JSON.stringify(records));
+            updateStorageGauge();
+        }
+
+        // Get stored records
+        function getStoredRecords() {
+            const data = localStorage.getItem('cnc_uniform_records');
+            if (data) {
+                try {
+                    return JSON.parse(data);
+                } catch(e) {
+                    return [];
+                }
+            }
+            // Return initial dummy sample data if empty to showcase charts
+            return getInitialSampleData();
+        }
+
+        // Initial Sample Data Generator
+        function getInitialSampleData() {
+            const initial = [
+                { id: 1, class: "1Lv", classNumber: "12", eventDate: "2026-08-18", itemCode: "p1215", conductMark: -1, quantity: 1, type: -1, pic: "HCK", remark: "PE Uniform", photo: "", timestamp: "2026-08-18T08:30:00Z" },
+                { id: 2, class: "2Hp", classNumber: "5", eventDate: "2026-08-18", itemCode: "p1215", conductMark: -1, quantity: 1, type: -1, pic: "LKM", remark: "Hair too long", photo: "", timestamp: "2026-08-18T09:15:00Z" },
+                { id: 3, class: "3Ft", classNumber: "28", eventDate: "2026-08-17", itemCode: "p1215", conductMark: -1, quantity: 1, type: -1, pic: "YKC", remark: "More than one improper uniform item", photo: "", timestamp: "2026-08-17T11:20:00Z" },
+                { id: 4, class: "4Hn", classNumber: "19", eventDate: "2026-08-15", itemCode: "p1215", conductMark: -1, quantity: 1, type: -1, pic: "HCK", remark: "Shoes", photo: "", timestamp: "2026-08-15T14:10:00Z" },
+                { id: 5, class: "5Pr", classNumber: "3", eventDate: "2026-08-10", itemCode: "p1215", conductMark: -1, quantity: 1, type: -1, pic: "KSH", remark: "Socks", photo: "", timestamp: "2026-08-10T08:00:00Z" },
+                { id: 6, class: "6Lv", classNumber: "33", eventDate: "2026-07-22", itemCode: "p1215", conductMark: -1, quantity: 1, type: -1, pic: "LYF", remark: "Shirt", photo: "", timestamp: "2026-07-22T10:00:00Z" }
+            ];
+            localStorage.setItem('cnc_uniform_records', JSON.stringify(initial));
+            return initial;
+        }
+
+        // Admin Login Modal Controls
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginError').classList.add('hidden');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const id = document.getElementById('loginId').value.trim();
+            const pass = document.getElementById('loginPassword').value.trim();
+
+            if (id === "cnc" && pass === "pink") {
+                closeLoginModal();
+                openSpreadsheetView();
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+
+        // Open Spreadsheet View
+        function openSpreadsheetView() {
+            document.getElementById('spreadsheetView').classList.remove('hidden');
+            loadRecords();
+            switchTab('liveData');
+        }
+
+        function closeSpreadsheetView() {
+            document.getElementById('spreadsheetView').classList.add('hidden');
+        }
+
+        // Switch Tabs between Live Data & Dashboard
+        function switchTab(tabName) {
+            const liveDataTab = document.getElementById('sheetLiveData');
+            const dashboardTab = document.getElementById('sheetDashboard');
+            const liveBtn = document.getElementById('tabLiveDataBtn');
+            const dashBtn = document.getElementById('tabDashboardBtn');
+
+            if (tabName === 'liveData') {
+                liveDataTab.classList.remove('hidden');
+                dashboardTab.classList.add('hidden');
+                liveBtn.className = "px-4 py-2 bg-white text-navy-800 font-bold rounded-t-lg text-xs sm:text-sm border-t-2 border-x border-navy-800 shadow-sm flex items-center";
+                dashBtn.className = "px-4 py-2 bg-gray-100 text-gray-600 font-bold rounded-t-lg text-xs sm:text-sm hover:bg-white transition flex items-center";
+            } else {
+                liveDataTab.classList.add('hidden');
+                dashboardTab.classList.remove('hidden');
+                dashBtn.className = "px-4 py-2 bg-white text-navy-800 font-bold rounded-t-lg text-xs sm:text-sm border-t-2 border-x border-navy-800 shadow-sm flex items-center";
+                liveBtn.className = "px-4 py-2 bg-gray-100 text-gray-600 font-bold rounded-t-lg text-xs sm:text-sm hover:bg-white transition flex items-center";
+                renderDashboardCharts();
+            }
+        }
+
+        // Load and Render Records Table
+        function loadRecords() {
+            const records = getStoredRecords();
+            
+            // Sort records from most recent to least recent
+            records.sort((a, b) => new Date(b.timestamp || b.eventDate) - new Date(a.timestamp || a.eventDate));
+
+            const tbody = document.getElementById('liveDataTableBody');
+            tbody.innerHTML = '';
+
+            document.getElementById('recordCountBadge').textContent = `${records.length} records`;
+
+            if (records.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="11" class="text-center py-6 text-gray-400 font-medium">No records found in Live Data.</td></tr>`;
+                return;
+            }
+
+            records.forEach((rec, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = idx % 2 === 0 ? "bg-white hover:bg-blue-50/50" : "bg-gray-50/60 hover:bg-blue-50/50";
+                
+                tr.innerHTML = `
+                    <td class="px-3 py-2 border-r font-mono text-center text-gray-400">${idx + 1}</td>
+                    <td class="px-3 py-2 border-r font-bold text-navy-800">${rec.class}</td>
+                    <td class="px-3 py-2 border-r font-medium">${rec.classNumber}</td>
+                    <td class="px-3 py-2 border-r font-mono">${rec.eventDate}</td>
+                    <td class="px-3 py-2 border-r font-mono text-gray-600">${rec.itemCode}</td>
+                    <td class="px-3 py-2 border-r font-mono font-bold text-red-600">${rec.conductMark}</td>
+                    <td class="px-3 py-2 border-r font-mono text-gray-600">${rec.quantity}</td>
+                    <td class="px-3 py-2 border-r font-mono text-gray-600">${rec.type}</td>
+                    <td class="px-3 py-2 border-r font-bold text-blue-700">${rec.pic}</td>
+                    <td class="px-3 py-2 border-r font-medium text-gray-800">${rec.remark}</td>
+                    <td class="px-3 py-2 text-center">
+                        ${rec.photo ? `<button onclick="viewPhoto('${rec.photo}')" class="text-xs bg-navy-800 text-white px-2 py-1 rounded hover:bg-navy-700"><i class="fas fa-image mr-1"></i> View</button>` : `<span class="text-gray-400">N/A</span>`}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            updateStorageGauge();
+        }
+
+        // Storage Bar Calculation (Up to 16GB / 16000 MB)
+        function updateStorageGauge() {
+            const dataStr = localStorage.getItem('cnc_uniform_records') || '';
+            const bytes = new Blob([dataStr]).size;
+            const megabytes = (bytes / (1024 * 1024)).toFixed(2);
+            const maxMB = 16000; // 16GB
+            const percentage = Math.min((megabytes / maxMB) * 100, 100).toFixed(2);
+
+            document.getElementById('storageBar').style.width = `${Math.max(percentage, 0.5)}%`;
+            document.getElementById('storageText').textContent = `${megabytes} MB / ${maxMB} MB (${percentage}%)`;
+        }
+
+        // Delete All Data
+        function confirmClearAllData() {
+            if (confirm("⚠️ Are you sure you want to delete ALL data in Live Data?\n這個操作無法復原，確定要清除所有記錄嗎？")) {
+                localStorage.setItem('cnc_uniform_records', JSON.stringify([]));
+                loadRecords();
+                alert("All records cleared successfully.");
+            }
+        }
+
+        // Render Dashboard Charts
+        function renderDashboardCharts() {
+            const records = getStoredRecords();
+
+            // Destroy existing chart instances
+            Object.values(charts).forEach(c => c.destroy());
+            charts = {};
+
+            // Chart 1: Sort by Class
+            const classCounts = {};
+            records.forEach(r => classCounts[r.class] = (classCounts[r.class] || 0) + 1);
+            const classLabels = Object.keys(classCounts).sort();
+            const classData = classLabels.map(l => classCounts[l]);
+
+            charts.classChart = new Chart(document.getElementById('chartByClass'), {
+                type: 'bar',
+                data: {
+                    labels: classLabels,
+                    datasets: [{
+                        label: 'Infraction Count',
+                        data: classData,
+                        backgroundColor: '#002060'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Chart 2: Sort by Form (Form 1 to 6)
+            const formCounts = { "S1": 0, "S2": 0, "S3": 0, "S4": 0, "S5": 0, "S6": 0 };
+            records.forEach(r => {
+                const formNum = r.class.charAt(0);
+                if (formCounts[`S${formNum}`] !== undefined) formCounts[`S${formNum}`]++;
+            });
+
+            charts.formChart = new Chart(document.getElementById('chartByForm'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(formCounts),
+                    datasets: [{
+                        label: 'Form Level Infractions',
+                        data: Object.values(formCounts),
+                        backgroundColor: '#4f46e5'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Chart 3: Monthly Trends
+            const monthCounts = {};
+            records.forEach(r => {
+                const month = r.eventDate ? r.eventDate.substring(0, 7) : "2026-08";
+                monthCounts[month] = (monthCounts[month] || 0) + 1;
+            });
+            const monthLabels = Object.keys(monthCounts).sort();
+
+            charts.trendChart = new Chart(document.getElementById('chartMonthlyTrends'), {
+                type: 'line',
+                data: {
+                    labels: monthLabels,
+                    datasets: [{
+                        label: 'Monthly Record Trends',
+                        data: monthLabels.map(m => monthCounts[m]),
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Chart 4: Category Ratio
+            const catCounts = {};
+            records.forEach(r => catCounts[r.remark] = (catCounts[r.remark] || 0) + 1);
+
+            charts.catChart = new Chart(document.getElementById('chartCategoryRatio'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(catCounts),
+                    datasets: [{
+                        data: Object.values(catCounts),
+                        backgroundColor: ['#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6', '#10b981', '#64748b']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Chart 5: Records by PIC
+            const picCounts = {};
+            records.forEach(r => picCounts[r.pic] = (picCounts[r.pic] || 0) + 1);
+
+            charts.picChart = new Chart(document.getElementById('chartByPIC'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(picCounts),
+                    datasets: [{
+                        label: 'Records Handled',
+                        data: Object.values(picCounts),
+                        backgroundColor: '#8b5cf6'
+                    }]
+                },
+                options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        // Export to CSV
+        function exportToCSV() {
+            const records = getStoredRecords();
+            if (records.length === 0) {
+                alert("No data available to export.");
+                return;
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Class,Class Number,Event Date,Item Code,Conduct Mark,Quantity,Type,PIC,Remark\n";
+
+            records.forEach(r => {
+                csvContent += `"${r.class}","${r.classNumber}","${r.eventDate}","${r.itemCode}","${r.conductMark}","${r.quantity}","${r.type}","${r.pic}","${r.remark}"\n`;
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `CNC_Improper_Uniform_Data_${setLiveDateHeader()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Photo View Modal
+        function viewPhoto(src) {
+            document.getElementById('modalPhotoImg').src = src;
+            document.getElementById('photoModal').classList.remove('hidden');
+        }
+        function closePhotoModal() {
+            document.getElementById('photoModal').classList.add('hidden');
+        }
+
+        // Webhook settings modal
+        function openSyncGuide() {
+            document.getElementById('syncGuideModal').classList.remove('hidden');
+            document.getElementById('webhookUrlInput').value = localStorage.getItem('cnc_webhook_url') || '';
+        }
+        function closeSyncGuide() {
+            document.getElementById('syncGuideModal').classList.add('hidden');
+        }
+        function saveWebhookUrl() {
+            const url = document.getElementById('webhookUrlInput').value.trim();
+            localStorage.setItem('cnc_webhook_url', url);
+            alert("Webhook URL saved.");
+            closeSyncGuide();
+        }
+
+        function triggerGoogleSheetWebhook(record) {
+            const url = localStorage.getItem('cnc_webhook_url');
+            if (url) {
+                fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(record)
+                }).catch(err => console.log('Webhook sync notice:', err));
+            }
+        }
+    </script>
+</body>
+</html>
